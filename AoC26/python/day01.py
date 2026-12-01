@@ -21,7 +21,11 @@ def _answer1(input) -> int:
 
 
 def _answer2(input) -> int:  # similarity score
-    return 0
+    # List of (value, count) tuples for the less common 3
+    less_common_three_pairs = Counter(input).most_common()[:-4:-1]
+    # Multiply only the integer values (first item of each tuple)
+    values_product = math.prod(val for val, _ in less_common_three_pairs)
+    return values_product
 
 
 class Day01(unittest.TestCase):
@@ -32,7 +36,7 @@ class Day01(unittest.TestCase):
         self.assertEqual(_answer2(input), a2, "answer 2")
 
     def test_sample(self):
-        self.__solution("01-1", 186276, 0)
+        self.__solution("01-1", 186276, 193050)
 
     def test_day(self):
-        self.__solution("01", 71020800, 0)
+        self.__solution("01", 71020800, 31507434)
