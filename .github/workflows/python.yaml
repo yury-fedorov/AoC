@@ -29,4 +29,4 @@ jobs:
       - name: AoC24
         run: python AoC24/python/aoc24.py
       - name: AoC26
-        run: python AoC24/python/aoc26.py
+        run: python AoC26/python/aoc26.py
