@@ -2,6 +2,7 @@
 
  Year                                  | Tech                                          | Rank  
 ---------------------------------------|-----------------------------------------------|-------
+ [2026](https://adventofcode.com/2026) | **Python 3.15**                               |       |
  [2025](https://adventofcode.com/2025) | **Kotlin 2.2**  (JDK 21-25)                   | 20564 |
  [2024](https://adventofcode.com/2024) | Python 3.10 -> **Python 3.14**                | 17537 |
  [2023](https://adventofcode.com/2023) | Go 1.20 -> **Go 1.26**                        | 12891 |
