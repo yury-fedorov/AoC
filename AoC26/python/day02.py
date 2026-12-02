@@ -19,18 +19,19 @@ def _answer1(program: str) -> int:
     position = 0  # The robot starts at a red waypoint.
     distance = 0
     for waypoint in program:
-        while True:
-            i = _PATTERN.find(waypoint, position + 1)
-            if i < 0:
-                # till the end of the pattern there is no such a color
-                distance += _LENGTH - position - 1
-                # we reset the search
-                position = -1
-            else:
-                # we found the color
-                distance += i - position
-                position = i
-                break  # we found the color
+        i = _PATTERN.find(waypoint, position + 1)
+        if i >= 0:
+            # we found the color
+            distance += i - position
+            position = i
+            # we found the color
+        else:
+            # till the end of the pattern there is no such a color
+            i = (_PATTERN + _PATTERN).find(waypoint, position + 1)
+            distance += i - position
+            # we reset the search
+            position = _PATTERN.find(waypoint)
+
     return distance
 
 
@@ -60,5 +61,5 @@ class Day02(unittest.TestCase):
         # A robot with program vvvvvv would travel a total distance of 35.
         self.__solution("02-4", 35, 0)
 
-    # def test_day(self):
-    #     self.__solution("02", 0, 0)
+    def test_day(self):
+        self.__solution("02", 0, 0)  # 3521 - is too low
