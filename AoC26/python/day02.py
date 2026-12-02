@@ -2,12 +2,11 @@ import common as c
 import unittest
 
 
-def _read_input(data: str):
-    result = []
+def _read_input(data: str) -> str | None:
     with c.open_file(data) as f:
         for line in f:
-            result.append(int(line))
-    return result
+            return line
+        return None
 
 
 def _answer1(input) -> int:
@@ -26,7 +25,11 @@ class Day02(unittest.TestCase):
         self.assertEqual(_answer2(input), a2, "answer 2")
 
     def test_sample(self):
-        self.__solution("01-1", 0, 0)
+        self.__solution("02-1", 16, 0)
+
+    # A robot with program roygbv would travel a total distance of 11.
+    # A robot with program vbgyor would travel a total distance of 30.
+    # A robot with program vvvvvv would travel a total distance of 35.
 
     def test_day(self):
-        self.__solution("01", 0, 0)
+        self.__solution("02", 0, 0)
